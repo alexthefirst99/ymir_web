@@ -29,27 +29,28 @@
   });
 })();
 </script>
+<style>
+/* Case videos: centre the video frame in the screen below the 61px header, keep the box under it (Pair buttons, caption) on screen, never above 68px. */
+@media (min-width: 1000px) {
+  [data-stick] { top: max(68px, min(calc(50vh + 30px - var(--mh, 9999px) / 2), calc(100vh - var(--fh, 0px) - 16px))) !important; }
+}
+</style>
 <script>
-// Case videos: stick centred in the screen below the header (side-by-side layout); near the top when stacked on narrow screens.
+// Case videos: stick centred in the screen below the header (side-by-side layout only).
+// The script only measures each sticky box (--mh = video frame height, --fh = whole box); the CSS rule below does the centring with vh,
+// so it follows the real screen height and never depends on a one-off measurement. Without the measurements it falls back to near the top.
 (function () {
-  function place(el) {
-    var p = el.parentElement; if (!p) return;
-    var top = 76;
-    if (el.getBoundingClientRect().width < p.getBoundingClientRect().width * 0.85) {
-      var hd = document.querySelector('header'), head = hd ? hd.offsetHeight : 61;
-      // centre the video itself; anything under it (the Pair buttons) hangs below but stays on screen
-      var media = el.firstElementChild || el, mh = media.offsetHeight;
-      top = head + (innerHeight - head - mh) / 2;
-      top = Math.min(top, innerHeight - el.offsetHeight - 16);
-      top = Math.max(76, Math.round(top));
-    }
-    el.style.setProperty('--stick-top', top + 'px');
+  function measure(el) {
+    var m = el.firstElementChild || el, mh = m.offsetHeight, fh = el.offsetHeight;
+    if (!mh || !fh) return;
+    if (el.style.getPropertyValue('--mh') !== mh + 'px') el.style.setProperty('--mh', mh + 'px');
+    if (el.style.getPropertyValue('--fh') !== fh + 'px') el.style.setProperty('--fh', fh + 'px');
   }
-  var ro = new ResizeObserver(function (es) { es.forEach(function (e) { place(e.target.closest('[data-stick]') || e.target); }); });
-  var seen = new WeakSet();
-  function scan() { document.querySelectorAll('[data-stick]').forEach(function (el) { if (!seen.has(el)) { seen.add(el); ro.observe(el); if (el.firstElementChild) ro.observe(el.firstElementChild); place(el); } }); }
-  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
-  addEventListener('resize', function () { document.querySelectorAll('[data-stick]').forEach(place); });
+  var raf = 0;
+  function soon() { if (!raf) raf = requestAnimationFrame(function () { raf = 0; document.querySelectorAll('[data-stick]').forEach(measure); }); }
+  new MutationObserver(soon).observe(document.documentElement, { childList: true, subtree: true });
+  addEventListener('resize', soon); addEventListener('scroll', soon, { passive: true }); addEventListener('load', soon);
+  if (window.ResizeObserver) new ResizeObserver(soon).observe(document.documentElement);
 })();
 </script>
 <script>
@@ -165,12 +166,6 @@
   addEventListener('DOMContentLoaded', scan);
 })();
 </script>
-<style>
-@media (min-width: 1000px) {
-  [data-stick] { top: 60px !important; height: calc(100vh - 60px); display: flex; flex-direction: column; justify-content: center; justify-content: safe center; background: transparent !important; padding-bottom: 0 !important; }
-  [data-stick] > * { flex: none; width: 100%; }
-}
-</style>
 <script src="./support.js"></script>
 </head>
 <body>
