@@ -583,8 +583,8 @@ const CASES = [
     variants: [{ path: 'case4/z56-resection-180days', poster: 'case4-z56-resection-180days', ref: 'Surgery · Video S5' }, { path: 'case4/z44-nonresponse', poster: 'case4-z44-nonresponse', ref: 'Plan 1 · original treatment', leg: 'z44' }, { img: 'figures/fig-6c-z44.png', ref: 'Plans 2 and 3 · Figure 6C', leg: 'none' }],
     steps: [
       { v: 1, k: 'Plan 1 · original treatment', h: 'Chemotherapy + immunotherapy: the tumor rebounds.', t: 'This is the treatment the patient received. On the twin, the tumor regrows beyond its starting size, consistent with the patient’s lack of response.' },
-      { v: 2, k: 'Plans 2 and 3 · alternative treatments', h: 'Explore two alternative treatment plans.', t: 'On the twin, radiation + immunotherapy, without chemotherapy, suggests the tumor could shrink below its starting size by day 180. Adding virtual surgery first points to a smaller tumor still.' },
-      { v: 0, k: 'Virtual surgery', h: 'Operate on the twin.', t: 'Virtual surgery removes part of another patient’s tumor. The simulation suggests repair cells called fibroblasts could fill the gap within 30 days, while the twin tracks the tumor cells left behind. No patient\'s care was changed.' }
+      { v: 2, k: 'Plans 2 and 3 · alternative treatments', h: 'Explore two alternative treatment plans.', t: 'On the twin, radiation + immunotherapy, without chemotherapy, suggests the tumor could shrink below its starting size by day 180. Doing virtual surgery before that could leave an even smaller tumor.' },
+      { v: 0, k: 'Virtual surgery', h: 'Operate on the twin.', t: 'Virtual surgery removes part of another patient’s tumor. The simulation suggests repair cells called fibroblasts could fill the gap within 30 days, while the tumor cells left behind could grow back over the following months. No patient\'s care was changed.' }
     ] }
 ];
 // Case order: clinical cases first (lung, patients, alternatives), then Interact, then wound healing, then the heart organoid.
